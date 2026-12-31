@@ -15,9 +15,19 @@ h1,h2{font-weight:600;letter-spacing:-.055em}h1{font-size:clamp(56px,7.4vw,110px
 .work,.info,footer{width:min(90%,1080px);margin:auto}.work{padding:68px 0 90px}.work .mini{display:none}h2{font-size:clamp(36px,4vw,56px)}.project{border-radius:24px;overflow:hidden;background:white;padding-bottom:28px;transition:box-shadow .35s}.project:hover{box-shadow:0 16px 50px #14294e12}.project .line,.project small{padding:0 7%}.project .line{margin-top:24px}.project strong{font-weight:600}.info{border-color:#d3d3d7}.info p+p{opacity:1;color:#65656a}.contact{text-align:center;background:white;border:none;padding:90px 5%}.contact h2{font-size:clamp(36px,5vw,74px)}footer{font-size:14px;color:#56565b}dialog{border:none;box-shadow:0 16px 90px #0002}dialog .cover{border-radius:14px}
 @media(max-width:740px){header{height:52px;font-size:13px}.logo{font-size:18px}.hero{padding-top:66px}.hero p{max-width:270px}.hero svg{width:124%;margin:38px -12% 12px}.actions{gap:18px;font-size:15px}.work{padding:42px 0}.projects{gap:20px}.contact{padding:54px 5%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+nav .site-link{color:#0066cc;background:#edf5ff;border-radius:22px;padding:8px 14px;white-space:nowrap;font-weight:500}
+nav .site-link:hover{background:#dceeff;text-decoration:none}
+@media(max-width:540px){
+  header{height:auto;min-height:82px;flex-wrap:wrap;padding-block:10px}
+  header nav{display:contents}
+  header .logo{order:-2;flex:1 0 45%}
+  nav .site-link{order:-1}
+  nav a:not(.site-link){width:30%;text-align:center;padding:4px 0}
+  html{scroll-padding-top:96px}
+}
 </style>
 <body id="top"><div class="wrap">
-<header><a href="#top" class="logo">Alex Chen</a><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<header><a href="#top" class="logo">Alex Chen</a><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a class="site-link" href="http://w0nderful.com/" aria-label="w0nderful games and apps">w0nderful ↗</a></nav></header>
 <main><section class="hero"><h1>Hi, I’m Alex.</h1><p>A design student based in Toronto.</p><div class="actions"><a href="#work" class="pill">View work</a><button class="resume">View résumé ›</button></div><svg viewBox="0 0 720 395" aria-hidden="true"><defs>
 <radialGradient id="shadow"><stop stop-color="#233e79" stop-opacity=".22"/><stop offset="1" stop-color="#4776ae" stop-opacity="0"/></radialGradient>
 <linearGradient id="rim" x2="85%" y2="100%"><stop stop-color="#75859d"/><stop offset=".18" stop-color="white"/><stop offset=".35" stop-color="#b1c8e1"/><stop offset=".43" stop-color="#51678a"/><stop offset=".5" stop-color="white"/><stop offset=".69" stop-color="#bccfe5"/><stop offset=".87" stop-color="#526c94"/><stop offset="1" stop-color="#fcffff"/></linearGradient>
@@ -31,6 +41,7 @@ h1,h2{font-weight:600;letter-spacing:-.055em}h1{font-size:clamp(56px,7.4vw,110px
 <dialog aria-labelledby="title"><div class="line"><span class="mini" id="category"></span><button aria-label="Close" class="close">×</button></div><div id="art"></div><h2 id="title"></h2><div id="detail"></div></dialog>
 <script>
 const q=s=>document.querySelector(s), modal=q('dialog');
+if(location.protocol==='https:') q('.site-link').protocol='https:';
 function show(title,category,body,art=''){
  q('#title').textContent=title;q('#category').textContent=category;q('#art').innerHTML=art;q('#detail').innerHTML=body;
  modal.showModal();modal.scrollTop=0
